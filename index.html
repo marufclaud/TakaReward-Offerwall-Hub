@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Offerwall Network Manager | TakaReward Pro</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #F8FAFC;
+      color: #0F172A;
+    }
+    .surface-3d {
+      background: #FFFFFF;
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      border-radius: 1rem;
+      box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 8px 24px -6px rgba(15, 23, 42, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: all 0.2s ease;
+    }
+    .surface-3d-interactive:hover {
+      box-shadow: 0 4px 10px rgba(37, 99, 235, 0.07), 0 16px 32px -8px rgba(15, 23, 42, 0.1), inset 0 1px 0 #FFFFFF;
+      transform: translateY(-2px);
+    }
+    .btn-primary-3d {
+      background: #2563EB;
+      color: #FFFFFF;
+      border-radius: 0.75rem;
+      box-shadow: 0 1px 2px rgba(37, 99, 235, 0.25), 0 4px 12px -2px rgba(37, 99, 235, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+      transition: all 0.15s ease;
+    }
+    .btn-primary-3d:hover {
+      background: #1D4ED8;
+    }
+    .btn-primary-3d:active {
+      transform: translateY(1px);
+    }
+  </style>
+</head>
+<body class="antialiased">
+  <div id="app"></div>
+
+  <script>
+    (function () {
+      const INITIAL_NETWORKS = [
+        {
+          id: 'net-adgem',
+          name: 'AdGem',
+          logo_url: '',
+          category: 'Offerwall & Rewarded Ads',
+          official_website_url: 'https://adgem.com/',
+          publisher_dashboard_url: 'https://dashboard.adgem.com/',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://docs.adgem.com/',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Web Offerwall / iFrame',
+          api_docs_url: 'https://docs.adgem.com/docs/integrate/offer-delivery/pre-built/web-offerwall',
+          postback_docs_url: 'https://docs.adgem.com/',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:00:00Z',
+          updated_at: '2026-11-12T09:00:00Z'
+        },
+        {
+          id: 'net-ayet',
+          name: 'ayeT-Studios',
+          logo_url: '',
+          category: 'Mobile & Web Offerwall',
+          official_website_url: 'https://www.ayetstudios.com/',
+          publisher_dashboard_url: 'https://www.ayetstudios.com/products/offerwall',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://docs.ayetstudios.com/',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Web Offerwall / API',
+          api_docs_url: 'https://docs.ayetstudios.com/v/product-docs/offerwall/web-integrations/web-offerwall',
+          postback_docs_url: 'https://docs.ayetstudios.com/v/product-docs/offerwall/api-integrations/offerwall-api',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:05:00Z',
+          updated_at: '2026-11-12T09:05:00Z'
+        },
+        {
+          id: 'net-offerwallgg',
+          name: 'Offerwall.GG',
+          logo_url: '',
+          category: 'Rewarded Offerwall',
+          official_website_url: 'https://offerwall.gg/',
+          publisher_dashboard_url: 'https://offerwall.gg/offerwall',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://offerwall.gg/help/topic/getting-started',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Customizable Offerwall',
+          api_docs_url: 'https://offerwall.gg/help/topic/getting-started',
+          postback_docs_url: 'https://offerwall.gg/offerwall',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:10:00Z',
+          updated_at: '2026-11-12T09:10:00Z'
+        },
+        {
+          id: 'net-cpx',
+          name: 'CPX Research',
+          logo_url: '',
+          category: 'Market Research & Surveys',
+          official_website_url: 'https://www.cpx-research.com/main/en',
+          publisher_dashboard_url: 'https://publisher.cpx-research.com/',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://www.cpx-research.com/main/en',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Survey Wall / Script',
+          api_docs_url: 'https://www.cpx-research.com/main/en',
+          postback_docs_url: 'https://publisher.cpx-research.com/',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:15:00Z',
+          updated_at: '2026-11-12T09:15:00Z'
+        },
+        {
+          id: 'net-bitlabs',
+          name: 'BitLabs',
+          logo_url: '',
+          category: 'Surveys & Offerwall',
+          official_website_url: 'https://bitlabs.ai/',
+          publisher_dashboard_url: 'https://dashboard.bitlabs.ai/',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://developer.bitlabs.ai/docs/getting-started',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Web Offerwall / API',
+          api_docs_url: 'https://developer.bitlabs.ai/docs/getting-started',
+          postback_docs_url: 'https://developer.bitlabs.ai/docs/user-based-offer-api',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:20:00Z',
+          updated_at: '2026-11-12T09:20:00Z'
+        },
+        {
+          id: 'net-revu',
+          name: 'Revu',
+          logo_url: '',
+          category: 'Curated Offerwall',
+          official_website_url: 'https://revu.co/',
+          publisher_dashboard_url: 'https://revu.co/login',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://revu.co/contact',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Direct URL / iFrame',
+          api_docs_url: 'https://revu.co/docs/offerwall-integration',
+          postback_docs_url: 'https://revu.co/docs/offerwall-integration',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:25:00Z',
+          updated_at: '2026-11-12T09:25:00Z'
+        },
+        {
+          id: 'net-zeydoo',
+          name: 'Zeydoo',
+          logo_url: '',
+          category: 'CPA & Smart Surveys',
+          official_website_url: 'https://zeydoo.com/',
+          publisher_dashboard_url: 'https://app.zeydoo.com/signUp',
+          signup_email: 'admin@takarewardpro.com',
+          publisher_id: '',
+          signup_date: '2026-11-12',
+          approval_status: 'Pending',
+          approval_date: '',
+          rejection_reason: '',
+          contact_person: '',
+          support_email: '',
+          support_url: 'https://zeydoo.com/',
+          integration_status: 'Not Integrated',
+          integration_date: '',
+          integration_method: 'Smartlink / Direct Offers',
+          api_docs_url: 'https://zeydoo.com/',
+          postback_docs_url: 'https://zeydoo.com/',
+          api_integration_notes: '',
+          publisher_config_notes: '',
+          general_notes: 'Initial record for TakaReward Pro. Pending publisher review.',
+          important_reminders: '',
+          follow_up_date: '',
+          created_at: '2026-11-12T09:30:00Z',
+          updated_at: '2026-11-12T09:30:00Z'
+        }
+      ];
+
+      const STORAGE_KEY = 'takarewardpro_offerwall_manager_v1';
+      const CLOUD_CFG_KEY = 'takarewardpro_cloud_cfg_v1';
+      function loadCloudCfg() {
+        try { return JSON.parse(localStorage.getItem(CLOUD_CFG_KEY) || '{}'); } catch (e) { return {}; }
+      }
+      function saveCloudCfg(cfg) {
+        try { localStorage.setItem(CLOUD_CFG_KEY, JSON.stringify(cfg)); } catch (e) {}
+      }
+      const INITIAL_BOOKMARKS = [
+        { id: 'bm-1', name: 'AdGem', url: 'https://dashboard.adgem.com/', logo: 'https://www.google.com/s2/favicons?domain=adgem.com&sz=64', category: 'Pending Approval', order: 0 },
+        { id: 'bm-2', name: 'ayeT-Studios', url: 'https://www.ayetstudios.com/', logo: 'https://www.google.com/s2/favicons?domain=ayetstudios.com&sz=64', category: 'Pending Approval', order: 1 },
+        { id: 'bm-3', name: 'Offerwall.GG', url: 'https://offerwall.gg/', logo: 'https://www.google.com/s2/favicons?domain=offerwall.gg&sz=64', category: 'Pending Approval', order: 2 },
+        { id: 'bm-4', name: 'CPX Research', url: 'https://publisher.cpx-research.com/', logo: 'https://www.google.com/s2/favicons?domain=cpx-research.com&sz=64', category: 'Pending Approval', order: 3 },
+        { id: 'bm-5', name: 'BitLabs', url: 'https://dashboard.bitlabs.ai/', logo: 'https://www.google.com/s2/favicons?domain=bitlabs.ai&sz=64', category: 'Pending Approval', order: 4 },
+        { id: 'bm-6', name: 'Revu', url: 'https://revu.co/login', logo: 'https://www.google.com/s2/favicons?domain=revu.co&sz=64', category: 'Pending Approval', order: 5 },
+        { id: 'bm-7', name: 'Zeydoo', url: 'https://app.zeydoo.com/signUp', logo: 'https://www.google.com/s2/favicons?domain=zeydoo.com&sz=64', category: 'Pending Approval', order: 6 }
+      ];
+
+      function loadState() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed.networks)) {
+              return {
+                isAuthenticated: !!parsed.isAuthenticated,
+                networks: parsed.networks,
+                notes: Array.isArray(parsed.notes) ? parsed.notes : [],
+                logs: Array.isArray(parsed.logs) ? parsed.logs : [],
+                bookmarks: Array.isArray(parsed.bookmarks) ? parsed.bookmarks : INITIAL_BOOKMARKS
+              };
+            }
+          }
+        } catch (e) {}
+        return {
+          isAuthenticated: true,
+          networks: INITIAL_NETWORKS,
+          notes: [],
+          bookmarks: INITIAL_BOOKMARKS,
+          logs: [
+            {
+              id: 'log-init',
+              network_id: null,
+              network_name: 'System',
+              action_type: 'Database Initialized',
+              description: 'Loaded 7 initial Offerwall networks (all Pending / Not Integrated).',
+              created_at: new Date().toISOString()
+            }
+          ]
+        };
+      }
+
+      async function pushToCloud() {
+        const cfg = loadCloudCfg();
+        if (!cfg.url || !cfg.key) return;
+        try {
+          const base = cfg.url.replace(/\/$/, '');
+          const payload = {
+            id: 'takarewardpro_main',
+            data: {
+              networks: state.networks,
+              notes: state.notes,
+              logs: state.logs,
+              bookmarks: state.bookmarks
+            },
+            updated_at: new Date().toISOString()
+          };
+          const res = await fetch(base + '/rest/v1/offerwall_backup?on_conflict=id', {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'apikey': cfg.key,
+              'Authorization': 'Bearer ' + cfg.key,
+              'Prefer': 'resolution=merge-duplicates'
+            },
+            body: JSON.stringify(payload)
+          });
+          if (res.ok) {
+            state.cloudStatus = 'Cloud Synced ✓';
+          } else {
+            state.cloudStatus = 'Sync Error';
+          }
+        } catch (e) {
+          state.cloudStatus = 'Offline (Local Saved)';
+        }
+      }
+
+      async function pullFromCloud(silent = true) {
+        const cfg = loadCloudCfg();
+        if (!cfg.url || !cfg.key) return false;
+        try {
+          const base = cfg.url.replace(/\/$/, '');
+          const res = await fetch(base + '/rest/v1/offerwall_backup?id=eq.takarewardpro_main&select=data', {
+            headers: { 'apikey': cfg.key, 'Authorization': 'Bearer ' + cfg.key }
+          });
+          if (!res.ok) return false;
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows[0] && rows[0].data) {
+            const d = rows[0].data;
+            if (Array.isArray(d.networks)) state.networks = d.networks;
+            if (Array.isArray(d.notes)) state.notes = d.notes;
+            if (Array.isArray(d.logs)) state.logs = d.logs;
+            if (Array.isArray(d.bookmarks)) state.bookmarks = d.bookmarks;
+            state.cloudStatus = 'Cloud Synced ✓';
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                networks: state.networks, notes: state.notes, logs: state.logs, bookmarks: state.bookmarks
+              }));
+            } catch (e) {}
+            render();
+            if (!silent) showToast('Lifetime cloud data loaded!');
+            return true;
+          }
+        } catch (e) {}
+        return false;
+      }
+
+      function saveState() {
+        try {
+          localStorage.setItem(
+            STORAGE_KEY,
+            JSON.stringify({
+              networks: state.networks,
+              notes: state.notes,
+              logs: state.logs,
+              bookmarks: state.bookmarks
+            })
+          );
+        } catch (e) {}
+        pushToCloud();
+      }
+
+      const initial = loadState();
+      const state = {
+        isAuthenticated: initial.isAuthenticated,
+        networks: initial.networks,
+        notes: initial.notes,
+        logs: initial.logs,
+        bookmarks: initial.bookmarks || INITIAL_BOOKMARKS,
+        activeTab: 'bookmarks',
+        bmSearch: '',
+        bmCategoryFilter: 'ALL',
+        showBmModal: false,
+        editingBmId: null,
+        confirmDeleteBmId: null,
+        draggedBmId: null,
+        cloudStatus: loadCloudCfg().url ? 'Cloud Ready' : 'Local Storage',
+        mobileMenuOpen: false,
+        searchQuery: '',
+        filterApproval: 'ALL',
+        filterIntegration: 'ALL',
+        filterSignupDate: '',
+        sortBy: 'newest',
+        noteSearch: '',
+        noteNetworkFilter: 'ALL',
+        noteTypeFilter: 'ALL',
+        detailNetworkId: null,
+        editingNetworkId: null,
+        showFormModal: false,
+        showNoteFormInDetail: false,
+        editingNoteId: null,
+        confirmDeleteNetworkId: null,
+        pendingRestoreBackup: null,
+        toast: null,
+        loginError: ''
+      };
+
+      let statusChartInstance = null;
+
+      function showToast(message, type = 'success') {
+        state.toast = { message, type };
+        render();
+        setTimeout(() => {
+          state.toast = null;
+          render();
+        }, 3500);
+      }
+
+      function addLog(networkId, networkName, actionType, description) {
+        state.logs.unshift({
+          id: 'log-' + Date.now() + '-' + Math.random().toString(36).slice(2, 6),
+          network_id: networkId,
+          network_name: networkName,
+          action_type: actionType,
+          description: description,
+          created_at: new Date().toISOString()
+        });
+      }
+
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
+      }
+
+      function approvalBadge(status) {
+        const map = {
+          Approved: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+          Pending: 'bg-amber-50 text-amber-700 border-amber-200',
+          Rejected: 'bg-rose-50 text-rose-700 border-rose-200',
+          Suspended: 'bg-slate-100 text-slate-700 border-slate-300'
+        };
+        const dot = {
+          Approved: 'bg-emerald-500',
+          Pending: 'bg-amber-500',
+          Rejected: 'bg-rose-500',
+          Suspended: 'bg-slate-500'
+        };
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium border ${map[status] || map.Pending}"><span class="w-1.5 h-1.5 rounded-full ${dot[status] || dot.Pending}"></span>${escapeHtml(status)}</span>`;
+      }
+
+      function integrationBadge(status) {
+        const map = {
+          Integrated: 'bg-blue-50 text-blue-700 border-blue-200',
+          'In Progress': 'bg-indigo-50 text-indigo-700 border-indigo-200',
+          Testing: 'bg-violet-50 text-violet-700 border-violet-200',
+          Paused: 'bg-orange-50 text-orange-700 border-orange-200',
+          'Not Integrated': 'bg-slate-50 text-slate-600 border-slate-200'
+        };
+        return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium border ${map[status] || map['Not Integrated']}">${escapeHtml(status)}</span>`;
+      }
+
+      function computeStats() {
+        const nets = state.networks;
+        const total = nets.length;
+        const active = nets.filter((n) => n.approval_status === 'Approved' && n.integration_status === 'Integrated').length;
+        const approvedNotIntegrated = nets.filter((n) => n.approval_status === 'Approved' && n.integration_status === 'Not Integrated').length;
+        const pending = nets.filter((n) => n.approval_status === 'Pending').length;
+        const rejected = nets.filter((n) => n.approval_status === 'Rejected').length;
+        const suspended = nets.filter((n) => n.approval_status === 'Suspended').length;
+        const inactive = nets.filter((n) => n.integration_status === 'Paused' || n.approval_status === 'Suspended').length;
+        const approvedTotal = nets.filter((n) => n.approval_status === 'Approved').length;
+        const approvalRate = total > 0 ? Math.round((approvedTotal / total) * 100) : 0;
+        const integrationRate = approvedTotal > 0 ? Math.round((active / approvedTotal) * 100) : 0;
+        return { total, active, approvedNotIntegrated, pending, rejected, suspended, inactive, approvalRate, integrationRate };
+      }
+
+      function getFilteredNetworks() {
+        let list = [...state.networks];
+        if (state.activeTab === 'active') {
+          list = list.filter((n) => n.approval_status === 'Approved' && n.integration_status === 'Integrated');
+        } else if (state.activeTab === 'approved_not_integrated') {
+          list = list.filter((n) => n.approval_status === 'Approved' && n.integration_status === 'Not Integrated');
+        } else if (state.activeTab === 'pending') {
+          list = list.filter((n) => n.approval_status === 'Pending');
+        } else if (state.activeTab === 'rejected_suspended') {
+          list = list.filter((n) => n.approval_status === 'Rejected' || n.approval_status === 'Suspended');
+        } else if (state.activeTab === 'inactive') {
+          list = list.filter((n) => n.integration_status === 'Paused' || n.approval_status === 'Suspended');
+        }
+
+        if (state.searchQuery.trim()) {
+          const q = state.searchQuery.toLowerCase();
+          list = list.filter(
+            (n) =>
+              n.name.toLowerCase().includes(q) ||
+              (n.publisher_id || '').toLowerCase().includes(q) ||
+              (n.signup_email || '').toLowerCase().includes(q) ||
+              (n.category || '').toLowerCase().includes(q)
+          );
+        }
+        if (state.filterApproval !== 'ALL') {
+          list = list.filter((n) => n.approval_status === state.filterApproval);
+        }
+        if (state.filterIntegration !== 'ALL') {
+          list = list.filter((n) => n.integration_status === state.filterIntegration);
+        }
+        if (state.filterSignupDate) {
+          list = list.filter((n) => n.signup_date === state.filterSignupDate);
+        }
+
+        list.sort((a, b) => {
+          if (state.sortBy === 'newest') return new Date(b.created_at) - new Date(a.created_at);
+          if (state.sortBy === 'oldest') return new Date(a.created_at) - new Date(b.created_at);
+          if (state.sortBy === 'updated') return new Date(b.updated_at) - new Date(a.updated_at);
+          return a.name.localeCompare(b.name);
+        });
+        return list;
+      }
+
+      function renderLogin() {
+        return `
+          <div class="min-h-screen bg-[#F8FAFC] flex items-center justify-center p-4">
+            <div class="w-full max-w-md">
+              <div class="text-center mb-8">
+                <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-blue-600 text-white shadow-lg mb-4 font-extrabold text-xl">OW</div>
+                <h1 class="text-2xl font-bold text-slate-900">Offerwall Network Manager</h1>
+                <p class="text-sm text-slate-500 mt-1">Private Admin Console &bull; TakaReward Pro</p>
+              </div>
+              <div class="surface-3d p-8">
+                <h2 class="text-lg font-semibold text-slate-900">Administrator Sign In</h2>
+                <p class="text-xs text-slate-500 mt-1 mb-5">Private access only. Public registration is disabled.</p>
+                ${state.loginError ? `<div class="mb-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">${escapeHtml(state.loginError)}</div>` : ''}
+                <form id="login-form" class="space-y-4">
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Admin Email</label>
+                    <input id="login-email" type="email" required value="admin@takarewardpro.com" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+                  </div>
+                  <div>
+                    <label class="block text-xs font-medium text-slate-700 mb-1">Password</label>
+                    <input id="login-password" type="password" required value="••••••••••••" class="w-full px-3.5 py-2.5 text-sm bg-slate-50 border border-slate-200 rounded-xl" />
+                  </div>
+                  <button type="submit" class="w-full btn-primary-3d py-2.5 px-4 text-sm font-semibold">Sign In to Dashboard</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function render() {
+        const root = document.getElementById('app');
+
+        const stats = computeStats();
+        const navItems = [
+          { id: 'bookmarks', label: 'Website Bookmarks', count: state.bookmarks.length },
+          { id: 'overview', label: 'Overview', count: null },
+          { id: 'all', label: 'All Networks', count: stats.total },
+          { id: 'active', label: 'Active Networks', count: stats.active },
+          { id: 'approved_not_integrated', label: 'Approved – Not Integrated', count: stats.approvedNotIntegrated },
+          { id: 'pending', label: 'Pending Approval', count: stats.pending },
+          { id: 'rejected_suspended', label: 'Rejected / Suspended', count: stats.rejected + stats.suspended },
+          { id: 'inactive', label: 'Inactive Networks', count: stats.inactive },
+          { id: 'notes', label: 'Integration Notes', count: state.notes.length },
+          { id: 'activity', label: 'Activity History', count: null },
+          { id: 'settings', label: 'Settings', count: null }
+        ];
+
+        const isListTab = ['all', 'active', 'approved_not_integrated', 'pending', 'rejected_suspended', 'inactive'].includes(state.activeTab);
+        const filtered = getFilteredNetworks();
+        const detailNet = state.networks.find((n) => n.id === state.detailNetworkId) || null;
+        const editingNet = state.networks.find((n) => n.id === state.editingNetworkId) || null;
+        const confirmDeleteNet = state.networks.find((n) => n.id === state.confirmDeleteNetworkId) || null;
+
+        let mainContent = '';
+        if (state.activeTab === 'bookmarks') {
+          const cats = ['Active', 'Pending Approval', 'Approved', 'Other'];
+          const sortedBms = [...state.bookmarks].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+          const filteredBms = sortedBms.filter((b) => {
+            const mCat = state.bmCategoryFilter === 'ALL' || b.category === state.bmCategoryFilter;
+            const q = state.bmSearch.toLowerCase();
+            const mText = !q || b.name.toLowerCase().includes(q) || b.url.toLowerCase().includes(q);
+            return mCat && mText;
+          });
+          const catBadge = (c) => {
+            const m = {
+              'Active': 'bg-blue-50 text-blue-700 border-blue-200',
+              'Pending Approval': 'bg-amber-50 text-amber-700 border-amber-200',
+              'Approved': 'bg-emerald-50 text-emerald-700 border-emerald-200',
+              'Other': 'bg-slate-100 text-slate-700 border-slate-200'
+            };
+            return `<span class="px-2 py-0.5 rounded-full text-[11px] font-medium border ${m[c] || m.Other}">${escapeHtml(c)}</span>`;
+          };
+          mainContent = `
+            <div class="surface-3d p-4 flex flex-wrap items-center justify-between gap-3">
+              <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[240px]">
+                <input id="bm-search-input" value="${escapeHtml(state.bmSearch)}" placeholder="Search website name or URL..." class="flex-1 min-w-[200px] px-3.5 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+                <div class="flex flex-wrap gap-1.5">
+                  ${['ALL', ...cats].map((c) => `
+                    <button data-bm-cat="${c}" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${state.bmCategoryFilter === c ? 'bg-blue-600 text-white border-blue-600' : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'}">
+                      ${c === 'ALL' ? 'All (' + state.bookmarks.length + ')' : c + ' (' + state.bookmarks.filter((b) => b.category === c).length + ')'}
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+              <button id="btn-add-bm" class="btn-primary-3d px-4 py-2 text-xs font-semibold">+ Add New Website</button>
+            </div>
+
+            <p class="text-xs text-slate-500">Tip: Click any website card to open in a new tab. Drag &amp; drop cards to reorder them, or use ← / → buttons on mobile.</p>
+
+            ${filteredBms.length === 0 ? `
+              <div class="surface-3d p-12 text-center">
+                <p class="text-sm font-semibold text-slate-700">No bookmarks found</p>
+                <p class="text-xs text-slate-400 mt-1">Click "+ Add New Website" to save a site.</p>
+              </div>
+            ` : `
+              <div id="bm-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+                ${filteredBms.map((bm, idx) => `
+                  <div draggable="true" data-bm-card="${bm.id}" data-bm-open="${escapeHtml(bm.url)}" class="surface-3d surface-3d-interactive p-4 cursor-pointer flex flex-col justify-between gap-3 select-none">
+                    <div class="flex items-start justify-between gap-2">
+                      <div class="flex items-center gap-3 min-w-0">
+                        <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 flex items-center justify-center overflow-hidden shrink-0">
+                          ${bm.logo ? `<img src="${escapeHtml(bm.logo)}" alt="${escapeHtml(bm.name)}" class="w-6 h-6 object-contain" onerror="this.style.display='none'" />` : `<span class="text-xs font-bold text-blue-600">${escapeHtml(bm.name.slice(0, 2).toUpperCase())}</span>`}
+                        </div>
+                        <div class="min-w-0">
+                          <h3 class="text-sm font-bold text-slate-900 truncate">${escapeHtml(bm.name)}</h3>
+                          <p class="text-[11px] text-slate-400 truncate">${escapeHtml(bm.url.replace(/^https?:\/\//, ''))}</p>
+                        </div>
+                      </div>
+                      <span class="text-[11px] text-slate-400 font-mono cursor-grab" title="Drag to reorder">⋮⋮</span>
+                    </div>
+                    <div class="flex items-center justify-between pt-2 border-t border-slate-100">
+                      ${catBadge(bm.category)}
+                      <div class="flex items-center gap-1">
+                        <button data-bm-move="${bm.id}:-1" class="px-1.5 py-1 text-xs text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded" title="Move Earlier">←</button>
+                        <button data-bm-move="${bm.id}:1" class="px-1.5 py-1 text-xs text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded" title="Move Later">→</button>
+                        <button data-bm-edit="${bm.id}" class="px-2 py-1 text-xs text-slate-600 hover:text-blue-600 hover:bg-blue-50 rounded font-medium">Edit</button>
+                        <button data-bm-del="${bm.id}" class="px-2 py-1 text-xs text-slate-600 hover:text-rose-600 hover:bg-rose-50 rounded font-medium">Del</button>
+                      </div>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          `;
+        } else if (state.activeTab === 'overview') {
+          const recentlyUpdated = [...state.networks].sort((a, b) => new Date(b.updated_at) - new Date(a.updated_at)).slice(0, 4);
+          const followUps = state.networks.filter((n) => n.follow_up_date).sort((a, b) => a.follow_up_date.localeCompare(b.follow_up_date)).slice(0, 4);
+
+          mainContent = `
+            <div class="grid grid-cols-2 sm:grid-cols-3 xl:grid-cols-6 gap-4">
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Total Networks</p><p class="text-2xl font-bold mt-2 text-slate-900">${stats.total}</p></div>
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Active Networks</p><p class="text-2xl font-bold mt-2 text-blue-600">${stats.active}</p></div>
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Approved – Not Integrated</p><p class="text-2xl font-bold mt-2 text-emerald-600">${stats.approvedNotIntegrated}</p></div>
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Pending Approval</p><p class="text-2xl font-bold mt-2 text-amber-600">${stats.pending}</p></div>
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Rejected Networks</p><p class="text-2xl font-bold mt-2 text-rose-600">${stats.rejected}</p></div>
+              <div class="surface-3d p-4"><p class="text-xs font-medium text-slate-500">Inactive Networks</p><p class="text-2xl font-bold mt-2 text-slate-600">${stats.inactive}</p></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-5">
+              <div class="surface-3d p-5">
+                <h3 class="text-sm font-bold text-slate-900 mb-3">Network Status Distribution</h3>
+                <div class="relative h-56"><canvas id="statusChart"></canvas></div>
+              </div>
+              <div class="surface-3d p-5 space-y-5">
+                <h3 class="text-sm font-bold text-slate-900">Approval &amp; Integration Progress</h3>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-600 font-medium">Publisher Approval Rate</span><span class="font-bold">${stats.approvalRate}%</span></div>
+                  <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-emerald-500 rounded-full" style="width:${stats.approvalRate}%"></div></div>
+                </div>
+                <div>
+                  <div class="flex justify-between text-xs mb-1.5"><span class="text-slate-600 font-medium">Integration Completion (of Approved)</span><span class="font-bold">${stats.integrationRate}%</span></div>
+                  <div class="h-2.5 bg-slate-100 rounded-full overflow-hidden"><div class="h-full bg-blue-600 rounded-full" style="width:${stats.integrationRate}%"></div></div>
+                </div>
+                <div class="pt-2 border-t border-slate-100">
+                  <h4 class="text-xs font-semibold text-slate-500 mb-2">Recently Updated</h4>
+                  <div class="space-y-1.5">
+                    ${recentlyUpdated.map((n) => `
+                      <button data-open-detail="${n.id}" class="w-full flex items-center justify-between text-left p-2 rounded-xl hover:bg-slate-50 text-xs">
+                        <span class="font-semibold text-slate-800">${escapeHtml(n.name)}</span>
+                        ${approvalBadge(n.approval_status)}
+                      </button>
+                    `).join('')}
+                  </div>
+                </div>
+              </div>
+              <div class="surface-3d p-5 space-y-3">
+                <h3 class="text-sm font-bold text-slate-900">Upcoming Follow-ups</h3>
+                ${followUps.length === 0 ? `<p class="text-xs text-slate-400 py-6">No follow-up dates scheduled yet. Edit any network to add a follow-up reminder.</p>` : followUps.map((n) => `
+                  <button data-open-detail="${n.id}" class="w-full flex items-center justify-between p-2.5 rounded-xl bg-slate-50 hover:bg-blue-50/60 text-xs">
+                    <span class="font-semibold text-slate-800">${escapeHtml(n.name)}</span>
+                    <span class="text-blue-600 font-medium">${escapeHtml(n.follow_up_date)}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          `;
+        } else if (isListTab) {
+          mainContent = `
+            <div class="surface-3d p-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              <input id="search-input" value="${escapeHtml(state.searchQuery)}" placeholder="Search name, publisher ID, email, category..." class="lg:col-span-2 px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+              <select id="filter-approval" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="ALL" ${state.filterApproval === 'ALL' ? 'selected' : ''}>All Approval Statuses</option>
+                <option value="Pending" ${state.filterApproval === 'Pending' ? 'selected' : ''}>Pending</option>
+                <option value="Approved" ${state.filterApproval === 'Approved' ? 'selected' : ''}>Approved</option>
+                <option value="Rejected" ${state.filterApproval === 'Rejected' ? 'selected' : ''}>Rejected</option>
+                <option value="Suspended" ${state.filterApproval === 'Suspended' ? 'selected' : ''}>Suspended</option>
+              </select>
+              <select id="filter-integration" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="ALL" ${state.filterIntegration === 'ALL' ? 'selected' : ''}>All Integration Statuses</option>
+                <option value="Not Integrated" ${state.filterIntegration === 'Not Integrated' ? 'selected' : ''}>Not Integrated</option>
+                <option value="In Progress" ${state.filterIntegration === 'In Progress' ? 'selected' : ''}>In Progress</option>
+                <option value="Integrated" ${state.filterIntegration === 'Integrated' ? 'selected' : ''}>Integrated</option>
+                <option value="Testing" ${state.filterIntegration === 'Testing' ? 'selected' : ''}>Testing</option>
+                <option value="Paused" ${state.filterIntegration === 'Paused' ? 'selected' : ''}>Paused</option>
+              </select>
+              <select id="sort-select" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="newest" ${state.sortBy === 'newest' ? 'selected' : ''}>Newest First</option>
+                <option value="oldest" ${state.sortBy === 'oldest' ? 'selected' : ''}>Oldest First</option>
+                <option value="updated" ${state.sortBy === 'updated' ? 'selected' : ''}>Recently Updated</option>
+                <option value="alpha" ${state.sortBy === 'alpha' ? 'selected' : ''}>Alphabetical (A–Z)</option>
+              </select>
+            </div>
+            ${filtered.length === 0 ? `
+              <div class="surface-3d p-12 text-center">
+                <p class="text-sm font-semibold text-slate-700">No networks in this category</p>
+                <p class="text-xs text-slate-400 mt-1">Adjust filters or update a network's approval/integration status.</p>
+              </div>
+            ` : `
+              <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-5">
+                ${filtered.map((net) => `
+                  <div data-open-detail="${net.id}" class="surface-3d surface-3d-interactive p-5 cursor-pointer flex flex-col justify-between gap-4">
+                    <div class="space-y-3">
+                      <div class="flex items-start justify-between gap-3">
+                        <div class="flex items-center gap-3 min-w-0">
+                          <div class="w-11 h-11 rounded-xl bg-blue-600/10 border border-blue-200/60 flex items-center justify-center text-blue-700 font-bold text-sm shrink-0">${escapeHtml(net.name.slice(0, 2).toUpperCase())}</div>
+                          <div class="min-w-0">
+                            <h3 class="text-base font-bold text-slate-900 truncate">${escapeHtml(net.name)}</h3>
+                            <p class="text-xs text-slate-500 truncate">${escapeHtml(net.category)}</p>
+                          </div>
+                        </div>
+                        <div class="flex items-center gap-1">
+                          <button data-edit-net="${net.id}" class="px-2 py-1 text-xs font-medium text-slate-500 hover:text-blue-600 hover:bg-blue-50 rounded-lg">Edit</button>
+                          <button data-delete-net="${net.id}" class="px-2 py-1 text-xs font-medium text-slate-500 hover:text-rose-600 hover:bg-rose-50 rounded-lg">Delete</button>
+                        </div>
+                      </div>
+                      <div class="flex flex-wrap gap-2">${approvalBadge(net.approval_status)} ${integrationBadge(net.integration_status)}</div>
+                      <div class="text-xs text-slate-500 space-y-1">
+                        <p class="truncate">Publisher ID: <span class="text-slate-800 font-medium">${escapeHtml(net.publisher_id || '—')}</span></p>
+                        <p class="truncate">Signup Email: <span class="text-slate-800 font-medium">${escapeHtml(net.signup_email || '—')}</span></p>
+                      </div>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs">
+                      <div class="flex items-center gap-3">
+                        ${net.official_website_url ? `<a href="${escapeHtml(net.official_website_url)}" target="_blank" rel="noopener noreferrer" data-ext-link="1" class="text-blue-600 hover:underline font-medium">Website ↗</a>` : ''}
+                        ${net.publisher_dashboard_url ? `<a href="${escapeHtml(net.publisher_dashboard_url)}" target="_blank" rel="noopener noreferrer" data-ext-link="1" class="text-slate-600 hover:text-blue-600 hover:underline font-medium">Dashboard ↗</a>` : ''}
+                      </div>
+                      <span class="text-blue-600 font-semibold">Details &rarr;</span>
+                    </div>
+                  </div>
+                `).join('')}
+              </div>
+            `}
+          `;
+        } else if (state.activeTab === 'notes') {
+          const filteredNotes = state.notes.filter((n) => {
+            const mNet = state.noteNetworkFilter === 'ALL' || n.network_id === state.noteNetworkFilter;
+            const mType = state.noteTypeFilter === 'ALL' || n.note_type === state.noteTypeFilter;
+            const q = state.noteSearch.toLowerCase();
+            const mText = !q || n.title.toLowerCase().includes(q) || n.description.toLowerCase().includes(q);
+            return mNet && mType && mText;
+          });
+          mainContent = `
+            <div class="surface-3d p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <input id="note-search" value="${escapeHtml(state.noteSearch)}" placeholder="Search integration notes..." class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl" />
+              <select id="note-net-filter" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="ALL">All Networks</option>
+                ${state.networks.map((n) => `<option value="${n.id}" ${state.noteNetworkFilter === n.id ? 'selected' : ''}>${escapeHtml(n.name)}</option>`).join('')}
+              </select>
+              <select id="note-type-filter" class="px-3 py-2 text-xs bg-slate-50 border border-slate-200 rounded-xl">
+                <option value="ALL">All Note Types</option>
+                ${['API Documentation', 'Integration Guide', 'Postback Configuration', 'Troubleshooting', 'Important Information', 'General Notes'].map((t) => `<option value="${t}" ${state.noteTypeFilter === t ? 'selected' : ''}>${t}</option>`).join('')}
+              </select>
+            </div>
+            <div class="space-y-3">
+              ${filteredNotes.length === 0 ? `<div class="surface-3d p-10 text-center text-xs text-slate-400">No integration notes found. Open any network card to add technical notes.</div>` : filteredNotes.map((note) => {
+                const netName = state.networks.find((n) => n.id === note.network_id)?.name || 'Unknown';
+                return `
+                  <div class="surface-3d p-5 flex items-start justify-between gap-4">
+                    <div class="space-y-1">
+                      <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs font-bold text-blue-600">${escapeHtml(netName)}</span>
+                        <span class="text-slate-300">&bull;</span>
+                        <span class="text-sm font-bold text-slate-900">${escapeHtml(note.title)}</span>
+                        <span class="px-2 py-0.5 rounded-md text-xs font-medium bg-slate-100 text-slate-700">${escapeHtml(note.note_type)}</span>
+                      </div>
+                      <p class="text-xs text-slate-600 whitespace-pre-wrap">${escapeHtml(note.description)}</p>
+                      <p class="text-[11px] text-slate-400">Updated ${new Date(note.updated_at).toLocaleString()}</p>
+                    </div>
+                    <button data-delete-note="${note.id}" class="px-2.5 py-1 text-xs text-rose-600 hover:bg-rose-50 rounded-lg">Delete</button>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (state.activeTab === 'activity') {
+          mainContent = `
+            <div class="surface-3d p-5 space-y-2.5">
+              ${state.logs.map((log) => `
+                <div class="flex flex-wrap items-center justify-between gap-2 p-3.5 rounded-xl bg-slate-50 border border-slate-100 text-xs">
+                  <div>
+                    <span class="font-bold text-slate-900">${escapeHtml(log.network_name)}</span>
+                    <span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-medium mx-1.5">${escapeHtml(log.action_type)}</span>
+                    <span class="text-slate-600">${escapeHtml(log.description)}</span>
+                  </div>
+                  <span class="text-slate-400">${new Date(log.created_at).toLocaleString()}</span>
+                </div>
+              `).join('')}
+            </div>
+          `;
+        } else if (state.activeTab === 'settings') {
+          const cfg = loadCloudCfg();
+          const sqlText = `create table if not exists public.offerwall_backup (\n  id text primary key,\n  data jsonb not null,\n  updated_at timestamptz default now()\n);\nalter table public.offerwall_backup disable row level security;`;
+          mainContent = `
+            <div class="surface-3d p-6 space-y-4">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h3 class="text-base font-bold text-slate-900">Lifetime Cloud Sync (No Login Needed)</h3>
+                  <p class="text-xs text-slate-500">Connect your free Supabase project once to keep all data forever across any browser or phone.</p>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">${escapeHtml(state.cloudStatus)}</span>
+              </div>
+              <form id="cloud-cfg-form" class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+                <div>
+                  <label class="block font-medium text-slate-700 mb-1">Supabase Project URL</label>
+                  <input id="cfg-url" type="url" value="${escapeHtml(cfg.url || '')}" placeholder="https://xxxx.supabase.co" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" />
+                </div>
+                <div>
+                  <label class="block font-medium text-slate-700 mb-1">Supabase Anon Key</label>
+                  <input id="cfg-key" type="text" value="${escapeHtml(cfg.key || '')}" placeholder="eyJhbGciOi..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" />
+                </div>
+                <div class="md:col-span-2 flex flex-wrap gap-2">
+                  <button type="submit" class="btn-primary-3d px-4 py-2 text-xs font-semibold">Save &amp; Sync Cloud</button>
+                  <button type="button" id="btn-pull-cloud" class="px-4 py-2 text-xs font-semibold bg-slate-100 hover:bg-slate-200 rounded-xl">Load from Cloud</button>
+                </div>
+              </form>
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200 text-[11px] text-slate-600">
+                <p class="font-semibold text-slate-800 mb-1">Supabase SQL (Run once in SQL Editor):</p>
+                <pre class="overflow-x-auto text-slate-700">${escapeHtml(sqlText)}</pre>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="surface-3d p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-900">Export &amp; Backup</h3>
+                <p class="text-xs text-slate-500">Export your Offerwall networks to CSV or download a full JSON backup including integration notes.</p>
+                <div class="flex flex-wrap gap-3">
+                  <button id="btn-export-csv" class="px-4 py-2.5 text-xs font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-xl">Export Networks CSV</button>
+                  <button id="btn-export-json" class="btn-primary-3d px-4 py-2.5 text-xs font-semibold">Download Full JSON Backup</button>
+                </div>
+              </div>
+              <div class="surface-3d p-6 space-y-4">
+                <h3 class="text-base font-bold text-slate-900">Restore from Backup</h3>
+                <p class="text-xs text-slate-500">Upload a valid JSON backup exported from Offerwall Network Manager.</p>
+                <label class="inline-flex items-center gap-2 px-4 py-2.5 text-xs font-semibold text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl cursor-pointer">
+                  Select JSON Backup File
+                  <input id="restore-file-input" type="file" accept="application/json" class="hidden" />
+                </label>
+              </div>
+            </div>
+          `;
+        }
+
+        root.innerHTML = `
+          <div class="min-h-screen bg-[#F8FAFC] flex flex-col lg:flex-row">
+            ${state.toast ? `<div class="fixed bottom-5 right-5 z-50 px-4 py-3 rounded-xl shadow-lg border bg-white text-xs font-semibold ${state.toast.type === 'error' ? 'border-rose-200 text-rose-700' : 'border-emerald-200 text-emerald-700'}">${escapeHtml(state.toast.message)}</div>` : ''}
+
+            <header class="lg:hidden sticky top-0 z-30 bg-white border-b border-slate-200 px-4 py-3 flex items-center justify-between">
+              <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-xs">OW</div>
+                <div><p class="text-sm font-bold text-slate-900">Offerwall Manager</p><p class="text-[11px] text-slate-500">TakaReward Pro</p></div>
+              </div>
+              <button id="mobile-menu-btn" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 rounded-lg">${state.mobileMenuOpen ? 'Close' : 'Menu'}</button>
+            </header>
+
+            <aside class="${state.mobileMenuOpen ? 'block' : 'hidden'} lg:flex lg:w-72 bg-white border-r border-slate-200/80 flex-col shrink-0">
+              <div class="p-5 border-b border-slate-100 flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-blue-600 text-white flex items-center justify-center font-bold text-sm shadow-md">OW</div>
+                <div class="min-w-0">
+                  <h1 class="text-sm font-bold text-slate-900 truncate">Offerwall Manager</h1>
+                  <a href="https://takarewardpro.com" target="_blank" rel="noopener noreferrer" class="text-xs text-blue-600 hover:underline">TakaReward Pro ↗</a>
+                </div>
+              </div>
+              <nav class="flex-1 p-3 space-y-1">
+                ${navItems.map((item) => `
+                  <button data-nav="${item.id}" class="w-full flex items-center justify-between px-3.5 py-2.5 rounded-xl text-xs font-medium ${state.activeTab === item.id ? 'bg-blue-50 text-blue-700 border border-blue-200/70' : 'text-slate-600 hover:bg-slate-50'}">
+                    <span>${item.label}</span>
+                    ${item.count !== null ? `<span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${state.activeTab === item.id ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-600'}">${item.count}</span>` : ''}
+                  </button>
+                `).join('')}
+              </nav>
+              <div class="p-4 border-t border-slate-100 bg-slate-50/50">
+                <div class="flex items-center gap-3 mb-2">
+                  <div class="w-9 h-9 rounded-full bg-blue-600 text-white flex items-center justify-center text-xs font-bold">TP</div>
+                  <div class="min-w-0">
+                    <p class="text-xs font-semibold text-slate-900">TakaReward Pro</p>
+                    <p class="text-[11px] text-emerald-600 font-medium truncate">${escapeHtml(state.cloudStatus)}</p>
+                  </div>
+                </div>
+                <button id="btn-sync-now" class="w-full py-2 text-xs font-medium text-blue-700 bg-blue-50 hover:bg-blue-100 rounded-xl">Sync Cloud Now</button>
+              </div>
+            </aside>
+
+            <main class="flex-1 min-w-0 p-4 sm:p-6 lg:p-8 max-w-7xl mx-auto w-full space-y-6">
+              <div class="flex flex-wrap items-center justify-between gap-4">
+                <div>
+                  <h2 class="text-xl sm:text-2xl font-bold text-slate-900">${navItems.find((i) => i.id === state.activeTab)?.label}</h2>
+                  <p class="text-xs text-slate-500 mt-0.5">Centralized Offerwall database &amp; integration tracker for TakaReward Pro</p>
+                </div>
+                <button id="btn-add-network" class="btn-primary-3d px-4 py-2.5 text-xs sm:text-sm font-semibold">+ Add Network</button>
+              </div>
+              ${mainContent}
+            </main>
+          </div>
+
+          ${detailNet ? renderDetailModal(detailNet) : ''}
+          ${state.showFormModal ? renderFormModal(editingNet) : ''}
+          ${confirmDeleteNet ? `
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 max-w-sm w-full space-y-4">
+                <h3 class="text-base font-bold text-slate-900">Delete ${escapeHtml(confirmDeleteNet.name)}?</h3>
+                <p class="text-xs text-slate-600">This permanently removes ${escapeHtml(confirmDeleteNet.name)} and its integration notes.</p>
+                <div class="flex justify-end gap-2">
+                  <button id="cancel-delete-btn" class="px-4 py-2 text-xs font-medium bg-slate-100 rounded-xl">Cancel</button>
+                  <button id="confirm-delete-btn" class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 rounded-xl">Confirm Delete</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+          ${state.showBmModal ? (() => {
+            const ebm = state.bookmarks.find((b) => b.id === state.editingBmId) || null;
+            return `
+              <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-md overflow-hidden">
+                  <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 bg-slate-50/70">
+                    <h3 class="text-sm font-bold text-slate-900">${ebm ? 'Edit Website Bookmark' : 'Add New Website'}</h3>
+                    <button id="bm-modal-close" class="px-2.5 py-1 text-xs bg-slate-100 rounded-lg">Close</button>
+                  </div>
+                  <form id="bm-form" class="p-5 space-y-3 text-xs">
+                    <div>
+                      <label class="block font-medium text-slate-700 mb-1">Website Name *</label>
+                      <input name="name" required value="${escapeHtml(ebm ? ebm.name : '')}" placeholder="e.g. AdGem Dashboard" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" />
+                    </div>
+                    <div>
+                      <label class="block font-medium text-slate-700 mb-1">Website URL *</label>
+                      <input name="url" type="url" required value="${escapeHtml(ebm ? ebm.url : '')}" placeholder="https://..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" />
+                    </div>
+                    <div>
+                      <label class="block font-medium text-slate-700 mb-1">Logo URL (Optional – auto-detects favicon if blank)</label>
+                      <input name="logo" type="url" value="${escapeHtml(ebm ? ebm.logo : '')}" placeholder="https://.../logo.png" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" />
+                    </div>
+                    <div>
+                      <label class="block font-medium text-slate-700 mb-1">Category</label>
+                      <select name="category" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                        ${['Active', 'Pending Approval', 'Approved', 'Other'].map((c) => `<option value="${c}" ${(ebm ? ebm.category : 'Active') === c ? 'selected' : ''}>${c}</option>`).join('')}
+                      </select>
+                    </div>
+                    <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                      <button type="submit" class="btn-primary-3d px-5 py-2 text-xs font-semibold">${ebm ? 'Save Changes' : 'Save Bookmark'}</button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            `;
+          })() : ''}
+          ${state.confirmDeleteBmId ? (() => {
+            const dbm = state.bookmarks.find((b) => b.id === state.confirmDeleteBmId);
+            return dbm ? `
+              <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+                <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 max-w-sm w-full space-y-4">
+                  <h3 class="text-base font-bold text-slate-900">Delete ${escapeHtml(dbm.name)}?</h3>
+                  <p class="text-xs text-slate-600">Remove this website bookmark permanently?</p>
+                  <div class="flex justify-end gap-2">
+                    <button id="cancel-bm-del" class="px-4 py-2 text-xs bg-slate-100 rounded-xl">Cancel</button>
+                    <button id="confirm-bm-del" class="px-4 py-2 text-xs font-semibold text-white bg-rose-600 rounded-xl">Delete</button>
+                  </div>
+                </div>
+              </div>
+            ` : '';
+          })() : ''}
+          ${state.pendingRestoreBackup ? `
+            <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+              <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl p-6 max-w-sm w-full space-y-4">
+                <h3 class="text-base font-bold text-slate-900">Restore Backup?</h3>
+                <p class="text-xs text-slate-600">Restore ${state.pendingRestoreBackup.networks.length} networks from backup?</p>
+                <div class="flex justify-end gap-2">
+                  <button id="cancel-restore-btn" class="px-4 py-2 text-xs font-medium bg-slate-100 rounded-xl">Cancel</button>
+                  <button id="confirm-restore-btn" class="btn-primary-3d px-4 py-2 text-xs font-semibold">Restore Now</button>
+                </div>
+              </div>
+            </div>
+          ` : ''}
+        `;
+
+        bindEvents(stats);
+      }
+
+      function renderDetailModal(net) {
+        const netNotes = state.notes.filter((n) => n.network_id === net.id);
+        const netLogs = state.logs.filter((l) => l.network_id === net.id);
+        return `
+          <div class="fixed inset-0 z-40 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-4xl max-h-[90vh] flex flex-col overflow-hidden">
+              <div class="flex flex-wrap items-center justify-between gap-3 px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h2 class="text-lg font-bold text-slate-900">${escapeHtml(net.name)}</h2>
+                    ${approvalBadge(net.approval_status)}
+                    ${integrationBadge(net.integration_status)}
+                  </div>
+                  <p class="text-xs text-slate-500 mt-0.5">${escapeHtml(net.category)} &bull; Publisher ID: ${escapeHtml(net.publisher_id || 'Not set')}</p>
+                </div>
+                <div class="flex items-center gap-2 flex-wrap">
+                  ${net.official_website_url ? `<a href="${escapeHtml(net.official_website_url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-xl">Website ↗</a>` : ''}
+                  ${net.publisher_dashboard_url ? `<a href="${escapeHtml(net.publisher_dashboard_url)}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 text-xs font-medium bg-white border border-slate-200 rounded-xl">Dashboard ↗</a>` : ''}
+                  <button id="detail-edit-btn" class="btn-primary-3d px-3 py-1.5 text-xs font-semibold">Edit Network</button>
+                  <button id="detail-close-btn" class="px-3 py-1.5 text-xs font-semibold bg-slate-100 rounded-xl">Close</button>
+                </div>
+              </div>
+              <div class="overflow-y-auto p-6 space-y-5">
+                <div class="surface-3d p-4 bg-slate-50/60 flex flex-wrap items-end gap-3">
+                  <div class="flex-1 min-w-[160px]">
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Approval Status</label>
+                    <select id="quick-approval" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl">
+                      ${['Pending', 'Approved', 'Rejected', 'Suspended'].map((s) => `<option value="${s}" ${net.approval_status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div class="flex-1 min-w-[160px]">
+                    <label class="block text-xs font-medium text-slate-600 mb-1">Integration Status</label>
+                    <select id="quick-integration" class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl">
+                      ${['Not Integrated', 'In Progress', 'Integrated', 'Testing', 'Paused'].map((s) => `<option value="${s}" ${net.integration_status === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                  <button id="quick-status-save" class="btn-primary-3d px-4 py-2 text-xs font-semibold">Update Status</button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+                  <div class="surface-3d p-4 space-y-1.5">
+                    <h4 class="font-bold text-slate-800 mb-2">Signup &amp; Approval Info</h4>
+                    <p><span class="text-slate-500">Signup Email:</span> ${escapeHtml(net.signup_email || '—')}</p>
+                    <p><span class="text-slate-500">Signup Date:</span> ${escapeHtml(net.signup_date || '—')}</p>
+                    <p><span class="text-slate-500">Approval Date:</span> ${escapeHtml(net.approval_date || '—')}</p>
+                    <p><span class="text-slate-500">Contact Person:</span> ${escapeHtml(net.contact_person || '—')}</p>
+                    <p><span class="text-slate-500">Support Email:</span> ${escapeHtml(net.support_email || '—')}</p>
+                  </div>
+                  <div class="surface-3d p-4 space-y-1.5">
+                    <h4 class="font-bold text-slate-800 mb-2">Integration &amp; Docs</h4>
+                    <p><span class="text-slate-500">Method:</span> ${escapeHtml(net.integration_method || '—')}</p>
+                    <p><span class="text-slate-500">Integration Date:</span> ${escapeHtml(net.integration_date || '—')}</p>
+                    <p><span class="text-slate-500">API Docs:</span> ${net.api_docs_url ? `<a href="${escapeHtml(net.api_docs_url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 hover:underline">Open Docs ↗</a>` : '—'}</p>
+                    <p><span class="text-slate-500">Follow-up Date:</span> ${escapeHtml(net.follow_up_date || '—')}</p>
+                  </div>
+                </div>
+
+                <div class="space-y-3">
+                  <div class="flex items-center justify-between">
+                    <h3 class="text-sm font-bold text-slate-900">Integration Notes (${netNotes.length})</h3>
+                    <button id="toggle-note-form" class="px-3 py-1.5 text-xs font-semibold text-blue-700 bg-blue-50 rounded-xl">+ Add Integration Note</button>
+                  </div>
+                  ${state.showNoteFormInDetail ? `
+                    <form id="detail-note-form" class="surface-3d p-4 space-y-3 bg-slate-50/60">
+                      <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        <input id="note-title-input" required placeholder="Note Title" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl" />
+                        <select id="note-type-input" class="px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl">
+                          ${['API Documentation', 'Integration Guide', 'Postback Configuration', 'Troubleshooting', 'Important Information', 'General Notes'].map((t) => `<option value="${t}">${t}</option>`).join('')}
+                        </select>
+                      </div>
+                      <textarea id="note-desc-input" required rows="3" placeholder="API setup, postback URL parameters, user ID mapping..." class="w-full px-3 py-2 text-xs bg-white border border-slate-200 rounded-xl"></textarea>
+                      <div class="flex justify-end gap-2">
+                        <button type="submit" class="btn-primary-3d px-4 py-1.5 text-xs font-semibold">Save Note</button>
+                      </div>
+                    </form>
+                  ` : ''}
+                  ${netNotes.map((n) => `
+                    <div class="surface-3d p-3.5 flex items-start justify-between gap-3 text-xs">
+                      <div>
+                        <p class="font-bold text-slate-900">${escapeHtml(n.title)} <span class="ml-1.5 px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-medium">${escapeHtml(n.note_type)}</span></p>
+                        <p class="text-slate-600 mt-1 whitespace-pre-wrap">${escapeHtml(n.description)}</p>
+                      </div>
+                      <button data-delete-note="${n.id}" class="text-rose-600 hover:underline shrink-0">Delete</button>
+                    </div>
+                  `).join('')}
+                </div>
+
+                <div class="space-y-2">
+                  <h3 class="text-sm font-bold text-slate-900">Activity History</h3>
+                  ${netLogs.length === 0 ? `<p class="text-xs text-slate-400">No network-specific activity yet.</p>` : netLogs.slice(0, 6).map((l) => `
+                    <div class="flex justify-between text-xs bg-slate-50 px-3 py-2 rounded-xl">
+                      <span><strong>${escapeHtml(l.action_type)}:</strong> ${escapeHtml(l.description)}</span>
+                      <span class="text-slate-400">${new Date(l.created_at).toLocaleString()}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderFormModal(net) {
+        const v = (k, def = '') => escapeHtml(net ? (net[k] ?? def) : def);
+        return `
+          <div class="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/40 backdrop-blur-sm p-4">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xl w-full max-w-3xl max-h-[90vh] flex flex-col overflow-hidden">
+              <div class="flex items-center justify-between px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+                <h2 class="text-base font-bold text-slate-900">${net ? `Edit ${escapeHtml(net.name)}` : 'Add New Offerwall Network'}</h2>
+                <button id="form-close-btn" class="px-3 py-1 text-xs font-semibold bg-slate-100 rounded-xl">Close</button>
+              </div>
+              <form id="network-form" class="overflow-y-auto p-6 space-y-4 text-xs">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <div><label class="block font-medium mb-1">Network Name *</label><input name="name" required value="${v('name')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Category</label><input name="category" value="${v('category', 'Offerwall')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Official Website URL</label><input name="official_website_url" type="url" value="${v('official_website_url')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Publisher Dashboard URL</label><input name="publisher_dashboard_url" type="url" value="${v('publisher_dashboard_url')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Signup Email</label><input name="signup_email" type="email" value="${v('signup_email')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Publisher ID</label><input name="publisher_id" value="${v('publisher_id')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Approval Status</label>
+                    <select name="approval_status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                      ${['Pending', 'Approved', 'Rejected', 'Suspended'].map((s) => `<option value="${s}" ${(net ? net.approval_status : 'Pending') === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div><label class="block font-medium mb-1">Integration Status</label>
+                    <select name="integration_status" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">
+                      ${['Not Integrated', 'In Progress', 'Integrated', 'Testing', 'Paused'].map((s) => `<option value="${s}" ${(net ? net.integration_status : 'Not Integrated') === s ? 'selected' : ''}>${s}</option>`).join('')}
+                    </select>
+                  </div>
+                  <div><label class="block font-medium mb-1">Integration Method</label><input name="integration_method" value="${v('integration_method')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">API Docs URL</label><input name="api_docs_url" type="url" value="${v('api_docs_url')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Follow-up Date</label><input name="follow_up_date" type="date" value="${v('follow_up_date')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div><label class="block font-medium mb-1">Contact Person</label><input name="contact_person" value="${v('contact_person')}" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl" /></div>
+                  <div class="md:col-span-2"><label class="block font-medium mb-1">General Notes</label><textarea name="general_notes" rows="2" class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl">${v('general_notes')}</textarea></div>
+                </div>
+                <div class="flex justify-end gap-2 pt-3 border-t border-slate-100">
+                  <button type="submit" class="btn-primary-3d px-5 py-2 text-xs font-semibold">${net ? 'Save Changes' : 'Create Network'}</button>
+                </div>
+              </form>
+            </div>
+          </div>
+        `;
+      }
+
+      function bindEvents(stats) {
+        const bmSearch = document.getElementById('bm-search-input');
+        if (bmSearch) bmSearch.addEventListener('input', (e) => { state.bmSearch = e.target.value; render(); });
+
+        document.querySelectorAll('[data-bm-cat]').forEach((el) => {
+          el.addEventListener('click', () => { state.bmCategoryFilter = el.getAttribute('data-bm-cat'); render(); });
+        });
+
+        const addBmBtn = document.getElementById('btn-add-bm');
+        if (addBmBtn) addBmBtn.addEventListener('click', () => { state.editingBmId = null; state.showBmModal = true; render(); });
+
+        const bmClose = document.getElementById('bm-modal-close');
+        if (bmClose) bmClose.addEventListener('click', () => { state.showBmModal = false; render(); });
+
+        const bmForm = document.getElementById('bm-form');
+        if (bmForm) {
+          bmForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(bmForm);
+            const name = String(fd.get('name') || '').trim();
+            const url = String(fd.get('url') || '').trim();
+            let logo = String(fd.get('logo') || '').trim();
+            const category = String(fd.get('category') || 'Other');
+            if (!logo) {
+              try {
+                const domain = new URL(url).hostname;
+                logo = 'https://www.google.com/s2/favicons?domain=' + domain + '&sz=64';
+              } catch {}
+            }
+            if (state.editingBmId) {
+              const t = state.bookmarks.find((b) => b.id === state.editingBmId);
+              if (t) { t.name = name; t.url = url; t.logo = logo; t.category = category; }
+              showToast('Bookmark updated.');
+            } else {
+              const maxOrder = state.bookmarks.reduce((m, b) => Math.max(m, b.order ?? 0), -1);
+              state.bookmarks.push({ id: 'bm-' + Date.now(), name, url, logo, category, order: maxOrder + 1 });
+              showToast('Website bookmark added.');
+            }
+            state.showBmModal = false;
+            state.editingBmId = null;
+            saveState();
+            render();
+          });
+        }
+
+        document.querySelectorAll('[data-bm-edit]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.editingBmId = el.getAttribute('data-bm-edit');
+            state.showBmModal = true;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-bm-del]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.confirmDeleteBmId = el.getAttribute('data-bm-del');
+            render();
+          });
+        });
+
+        const cancelBmDel = document.getElementById('cancel-bm-del');
+        if (cancelBmDel) cancelBmDel.addEventListener('click', () => { state.confirmDeleteBmId = null; render(); });
+        const confirmBmDel = document.getElementById('confirm-bm-del');
+        if (confirmBmDel) {
+          confirmBmDel.addEventListener('click', () => {
+            state.bookmarks = state.bookmarks.filter((b) => b.id !== state.confirmDeleteBmId);
+            state.confirmDeleteBmId = null;
+            saveState();
+            showToast('Bookmark deleted.');
+          });
+        }
+
+        document.querySelectorAll('[data-bm-move]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            const [id, dirStr] = el.getAttribute('data-bm-move').split(':');
+            const dir = Number(dirStr);
+            const sorted = [...state.bookmarks].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            const idx = sorted.findIndex((b) => b.id === id);
+            const targetIdx = idx + dir;
+            if (idx >= 0 && targetIdx >= 0 && targetIdx < sorted.length) {
+              const [item] = sorted.splice(idx, 1);
+              sorted.splice(targetIdx, 0, item);
+              sorted.forEach((b, i) => { b.order = i; });
+              state.bookmarks = sorted;
+              saveState();
+              render();
+            }
+          });
+        });
+
+        document.querySelectorAll('[data-bm-card]').forEach((card) => {
+          card.addEventListener('click', (e) => {
+            if (e.target.closest('[data-bm-edit],[data-bm-del],[data-bm-move]')) return;
+            const url = card.getAttribute('data-bm-open');
+            if (url) window.open(url, '_blank', 'noopener,noreferrer');
+          });
+          card.addEventListener('dragstart', () => {
+            state.draggedBmId = card.getAttribute('data-bm-card');
+            card.classList.add('opacity-50');
+          });
+          card.addEventListener('dragend', () => {
+            state.draggedBmId = null;
+            card.classList.remove('opacity-50');
+          });
+          card.addEventListener('dragover', (e) => {
+            e.preventDefault();
+          });
+          card.addEventListener('drop', (e) => {
+            e.preventDefault();
+            const targetId = card.getAttribute('data-bm-card');
+            if (!state.draggedBmId || state.draggedBmId === targetId) return;
+            const sorted = [...state.bookmarks].sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+            const fromIdx = sorted.findIndex((b) => b.id === state.draggedBmId);
+            const toIdx = sorted.findIndex((b) => b.id === targetId);
+            if (fromIdx >= 0 && toIdx >= 0) {
+              const [moved] = sorted.splice(fromIdx, 1);
+              sorted.splice(toIdx, 0, moved);
+              sorted.forEach((b, i) => { b.order = i; });
+              state.bookmarks = sorted;
+              saveState();
+              showToast('Order updated.');
+            }
+          });
+        });
+
+        const chartEl = document.getElementById('statusChart');
+        if (chartEl && window.Chart) {
+          if (statusChartInstance) statusChartInstance.destroy();
+          statusChartInstance = new Chart(chartEl, {
+            type: 'doughnut',
+            data: {
+              labels: ['Active', 'Approved (Not Integrated)', 'Pending', 'Rejected', 'Inactive'],
+              datasets: [{
+                data: [stats.active, stats.approvedNotIntegrated, stats.pending, stats.rejected, stats.inactive],
+                backgroundColor: ['#2563EB', '#10B981', '#F59E0B', '#F43F5E', '#94A3B8'],
+                borderWidth: 0
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              plugins: { legend: { position: 'bottom', labels: { boxWidth: 10, font: { size: 11 } } } },
+              cutout: '66%'
+            }
+          });
+        }
+
+        document.querySelectorAll('[data-nav]').forEach((el) => {
+          el.addEventListener('click', () => {
+            state.activeTab = el.getAttribute('data-nav');
+            state.mobileMenuOpen = false;
+            render();
+          });
+        });
+
+        const mobileBtn = document.getElementById('mobile-menu-btn');
+        if (mobileBtn) mobileBtn.addEventListener('click', () => { state.mobileMenuOpen = !state.mobileMenuOpen; render(); });
+
+        const syncBtn = document.getElementById('btn-sync-now');
+        if (syncBtn) syncBtn.addEventListener('click', async () => {
+          const cfg = loadCloudCfg();
+          if (!cfg.url || !cfg.key) { state.activeTab = 'settings'; render(); showToast('Add Supabase URL & Key in Settings for cloud sync.', 'error'); return; }
+          await pushToCloud();
+          render();
+          showToast('Synced to cloud!');
+        });
+
+        const cfgForm = document.getElementById('cloud-cfg-form');
+        if (cfgForm) {
+          cfgForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const url = document.getElementById('cfg-url').value.trim();
+            const key = document.getElementById('cfg-key').value.trim();
+            saveCloudCfg({ url, key });
+            await pushToCloud();
+            render();
+            showToast('Cloud sync saved & updated!');
+          });
+        }
+
+        const pullBtn = document.getElementById('btn-pull-cloud');
+        if (pullBtn) pullBtn.addEventListener('click', () => pullFromCloud(false));
+
+        const addBtn = document.getElementById('btn-add-network');
+        if (addBtn) addBtn.addEventListener('click', () => { state.editingNetworkId = null; state.showFormModal = true; render(); });
+
+        document.querySelectorAll('[data-open-detail]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            if (e.target.closest('[data-edit-net],[data-delete-net],[data-ext-link]')) return;
+            state.detailNetworkId = el.getAttribute('data-open-detail');
+            state.showNoteFormInDetail = false;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-edit-net]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.editingNetworkId = el.getAttribute('data-edit-net');
+            state.showFormModal = true;
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-delete-net]').forEach((el) => {
+          el.addEventListener('click', (e) => {
+            e.stopPropagation();
+            state.confirmDeleteNetworkId = el.getAttribute('data-delete-net');
+            render();
+          });
+        });
+
+        document.querySelectorAll('[data-delete-note]').forEach((el) => {
+          el.addEventListener('click', () => {
+            const id = el.getAttribute('data-delete-note');
+            state.notes = state.notes.filter((n) => n.id !== id);
+            addLog(null, 'Integration Note', 'Notes Updated', 'Deleted an integration note.');
+            saveState();
+            showToast('Integration note deleted.');
+          });
+        });
+
+        const searchEl = document.getElementById('search-input');
+        if (searchEl) searchEl.addEventListener('input', (e) => { state.searchQuery = e.target.value; render(); });
+        const fApp = document.getElementById('filter-approval');
+        if (fApp) fApp.addEventListener('change', (e) => { state.filterApproval = e.target.value; render(); });
+        const fInt = document.getElementById('filter-integration');
+        if (fInt) fInt.addEventListener('change', (e) => { state.filterIntegration = e.target.value; render(); });
+        const sSel = document.getElementById('sort-select');
+        if (sSel) sSel.addEventListener('change', (e) => { state.sortBy = e.target.value; render(); });
+
+        const nSearch = document.getElementById('note-search');
+        if (nSearch) nSearch.addEventListener('input', (e) => { state.noteSearch = e.target.value; render(); });
+        const nNet = document.getElementById('note-net-filter');
+        if (nNet) nNet.addEventListener('change', (e) => { state.noteNetworkFilter = e.target.value; render(); });
+        const nType = document.getElementById('note-type-filter');
+        if (nType) nType.addEventListener('change', (e) => { state.noteTypeFilter = e.target.value; render(); });
+
+        const detailClose = document.getElementById('detail-close-btn');
+        if (detailClose) detailClose.addEventListener('click', () => { state.detailNetworkId = null; render(); });
+        const detailEdit = document.getElementById('detail-edit-btn');
+        if (detailEdit) detailEdit.addEventListener('click', () => { state.editingNetworkId = state.detailNetworkId; state.showFormModal = true; render(); });
+
+        const quickSave = document.getElementById('quick-status-save');
+        if (quickSave) {
+          quickSave.addEventListener('click', () => {
+            const net = state.networks.find((n) => n.id === state.detailNetworkId);
+            if (!net) return;
+            const newApp = document.getElementById('quick-approval').value;
+            const newInt = document.getElementById('quick-integration').value;
+            if (net.approval_status !== newApp) addLog(net.id, net.name, 'Approval Status Changed', `${net.approval_status} → ${newApp}`);
+            if (net.integration_status !== newInt) addLog(net.id, net.name, 'Integration Status Changed', `${net.integration_status} → ${newInt}`);
+            net.approval_status = newApp;
+            net.integration_status = newInt;
+            net.updated_at = new Date().toISOString();
+            saveState();
+            showToast(`Updated statuses for ${net.name}.`);
+          });
+        }
+
+        const toggleNote = document.getElementById('toggle-note-form');
+        if (toggleNote) toggleNote.addEventListener('click', () => { state.showNoteFormInDetail = !state.showNoteFormInDetail; render(); });
+
+        const noteForm = document.getElementById('detail-note-form');
+        if (noteForm) {
+          noteForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const net = state.networks.find((n) => n.id === state.detailNetworkId);
+            if (!net) return;
+            const title = document.getElementById('note-title-input').value.trim();
+            const note_type = document.getElementById('note-type-input').value;
+            const description = document.getElementById('note-desc-input').value.trim();
+            state.notes.unshift({
+              id: 'note-' + Date.now(),
+              network_id: net.id,
+              title,
+              note_type,
+              description,
+              created_at: new Date().toISOString(),
+              updated_at: new Date().toISOString()
+            });
+            addLog(net.id, net.name, 'Notes Updated', `Added note "${title}"`);
+            state.showNoteFormInDetail = false;
+            saveState();
+            showToast('Integration note added.');
+          });
+        }
+
+        const formClose = document.getElementById('form-close-btn');
+        if (formClose) formClose.addEventListener('click', () => { state.showFormModal = false; render(); });
+
+        const netForm = document.getElementById('network-form');
+        if (netForm) {
+          netForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const fd = new FormData(netForm);
+            const obj = Object.fromEntries(fd.entries());
+            const now = new Date().toISOString();
+            if (state.editingNetworkId) {
+              const target = state.networks.find((n) => n.id === state.editingNetworkId);
+              if (target) {
+                Object.assign(target, obj, { updated_at: now });
+                addLog(target.id, target.name, 'Network Updated', `Updated ${target.name} configuration.`);
+              }
+              showToast(`${obj.name} updated.`);
+            } else {
+              const created = {
+                id: 'net-' + Date.now(),
+                logo_url: '',
+                signup_date: now.slice(0, 10),
+                approval_date: '',
+                rejection_reason: '',
+                support_email: '',
+                support_url: '',
+                integration_date: '',
+                postback_docs_url: '',
+                api_integration_notes: '',
+                publisher_config_notes: '',
+                important_reminders: '',
+                created_at: now,
+                updated_at: now,
+                ...obj
+              };
+              state.networks.unshift(created);
+              addLog(created.id, created.name, 'Network Added', `Added ${created.name} (${created.approval_status} / ${created.integration_status})`);
+              showToast(`${created.name} added.`);
+            }
+            state.showFormModal = false;
+            state.editingNetworkId = null;
+            saveState();
+            render();
+          });
+        }
+
+        const cancelDel = document.getElementById('cancel-delete-btn');
+        if (cancelDel) cancelDel.addEventListener('click', () => { state.confirmDeleteNetworkId = null; render(); });
+        const confirmDel = document.getElementById('confirm-delete-btn');
+        if (confirmDel) {
+          confirmDel.addEventListener('click', () => {
+            const target = state.networks.find((n) => n.id === state.confirmDeleteNetworkId);
+            if (target) {
+              state.networks = state.networks.filter((n) => n.id !== target.id);
+              state.notes = state.notes.filter((n) => n.network_id !== target.id);
+              if (state.detailNetworkId === target.id) state.detailNetworkId = null;
+              addLog(null, target.name, 'Network Deleted', `Deleted ${target.name}`);
+              showToast(`${target.name} deleted.`);
+            }
+            state.confirmDeleteNetworkId = null;
+            saveState();
+            render();
+          });
+        }
+
+        const expCsv = document.getElementById('btn-export-csv');
+        if (expCsv) {
+          expCsv.addEventListener('click', () => {
+            const headers = ['Name', 'Category', 'Approval Status', 'Integration Status', 'Publisher ID', 'Signup Email', 'Website'];
+            const rows = state.networks.map((n) => [n.name, n.category, n.approval_status, n.integration_status, n.publisher_id, n.signup_email, n.official_website_url].map((c) => `"${String(c || '').replace(/"/g, '""')}"`).join(','));
+            const blob = new Blob([[headers.join(','), ...rows].join('\n')], { type: 'text/csv;charset=utf-8;' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'takarewardpro-offerwalls.csv';
+            a.click();
+            showToast('Exported networks CSV.');
+          });
+        }
+
+        const expJson = document.getElementById('btn-export-json');
+        if (expJson) {
+          expJson.addEventListener('click', () => {
+            const payload = JSON.stringify({ version: '1.0', exportedAt: new Date().toISOString(), networks: state.networks, integration_notes: state.notes }, null, 2);
+            const blob = new Blob([payload], { type: 'application/json' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'takarewardpro-offerwalls-backup.json';
+            a.click();
+            showToast('Downloaded JSON backup.');
+          });
+        }
+
+        const restoreInput = document.getElementById('restore-file-input');
+        if (restoreInput) {
+          restoreInput.addEventListener('change', (e) => {
+            const file = e.target.files && e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+              try {
+                const parsed = JSON.parse(String(reader.result));
+                if (!Array.isArray(parsed.networks)) { showToast('Invalid backup file.', 'error'); return; }
+                state.pendingRestoreBackup = parsed;
+                render();
+              } catch { showToast('Could not parse JSON.', 'error'); }
+            };
+            reader.readAsText(file);
+          });
+        }
+
+        const cancelRes = document.getElementById('cancel-restore-btn');
+        if (cancelRes) cancelRes.addEventListener('click', () => { state.pendingRestoreBackup = null; render(); });
+        const confirmRes = document.getElementById('confirm-restore-btn');
+        if (confirmRes) {
+          confirmRes.addEventListener('click', () => {
+            const b = state.pendingRestoreBackup;
+            if (b) {
+              state.networks = b.networks;
+              state.notes = Array.isArray(b.integration_notes) ? b.integration_notes : [];
+              addLog(null, 'System Backup', 'Backup Restored', `Restored ${b.networks.length} networks.`);
+              state.pendingRestoreBackup = null;
+              saveState();
+              showToast('Backup restored successfully.');
+            }
+          });
+        }
+      }
+
+      render();
+      pullFromCloud(true);
+    })();
+  </script>
+</body>
+</html>
